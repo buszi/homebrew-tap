@@ -15,14 +15,14 @@ cask "nascope" do
 
   # The dmg bundles an Apple Silicon runtime.
   depends_on arch: :arm64
+  depends_on :macos
 
   app "Nascope.app"
 
   # The app is ad-hoc signed, not notarized: without this Gatekeeper blocks the first launch
   # ("Open Anyway" in System Settings is the manual alternative, see the README).
-  postflight do
-    system_command "/usr/bin/xattr",
-                   args: ["-dr", "com.apple.quarantine", "#{appdir}/Nascope.app"]
+  postflight_steps do
+    run "/usr/bin/xattr", args: ["-dr", "com.apple.quarantine", "{{appdir}}/Nascope.app"]
   end
 
   zap trash: "~/Library/Application Support/nascope"
