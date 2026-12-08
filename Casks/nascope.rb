@@ -1,7 +1,7 @@
 # Updated by the release workflow of buszi/nascope: it rewrites `version` and `sha256` after each release.
 cask "nascope" do
-  version "1.2.0"
-  sha256 "857544f128763c8c42ffa3c60efc410e5ca2edcfc600e88a2612429f9b08c79f"
+  version "1.3.0"
+  sha256 "14fd66c5a91587a2a3e6234330ec37791f258677185eafa827fbb02f7008a397"
 
   url "https://github.com/buszi/nascope/releases/download/v#{version}/Nascope-#{version}.dmg"
   name "Nascope"
